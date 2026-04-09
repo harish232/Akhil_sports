@@ -1,7 +1,7 @@
 // ===== API SERVICE - Backend Integration =====
 
-// Live Backend URL (Render nunchi copy cheskunna link ikkada pettu)
-const API_BASE_URL = 'https://REPLACE_THIS_WITH_YOUR_RENDER_URL.onrender.com/api';
+// Vercel Serverless Backend URL
+const API_BASE_URL = '/api';
 
 class ApiService {
   constructor() {
