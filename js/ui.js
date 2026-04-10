@@ -39,6 +39,22 @@ function goTo(sub) {
   if (sub === 'tracking') renderTrackingPage();
 }
 
+// Toggle User Dropdown Menu
+function toggleUserMenu(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById('user-dropdown-menu');
+  if (menu) menu.classList.toggle('show');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('user-dropdown-menu');
+  const dropdown = document.querySelector('.user-dropdown');
+  if (menu && menu.classList.contains('show') && dropdown && !dropdown.contains(e.target)) {
+    menu.classList.remove('show');
+  }
+});
+
 // Initialize pill toggles
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.pill').forEach(p => {

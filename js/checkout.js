@@ -93,10 +93,10 @@ function placeOrder() {
 
     const options = {
       key: rzpKeyId,
-      amount: total * 100,          // paise lo
+      amount: total * 100,          
       currency: 'INR',
       name: 'Akhil Sports',
-      description: 'Sports Equipment – Bapatla',
+      description: 'Sports Equipment Bapatla',
       image: '',
       order_id: rzpOrderId || undefined,
       prefill: {
@@ -214,7 +214,7 @@ function _saveOrderLocally({ fname, lname, phone, email, addr, city, pin, distri
 
 function _sendWhatsAppNotification({ orderId, fname, lname, phone, itemsSummary, total, pay, addr, city, pin, rzpPaymentId }) {
 
-  const OWNER_WHATSAPP = '918088886368'; // ఇక్కడ '91' పక్కన నీ ఒరిజినల్ 10 అంకెల వాట్సాప్ నెంబర్ ఇవ్వాలి 
+  const OWNER_WHATSAPP = '918088886368'; // Place your original 10-digit WhatsApp number next to '91' here
 
   const name = (fname + ' ' + (lname || '')).trim();
   const payStatus = rzpPaymentId ? `✅ PAID (${pay})` : `💵 ${pay}`;

@@ -52,11 +52,11 @@ function custRegister() {
 
 // Real Google Login Integration
 function googleLogin() {
-  // Mawa, idhi nee real Google Client ID. (Google Cloud Console nundi thechukovali)
+  // This is your real Google Client ID. (Get it from Google Cloud Console)
   const GOOGLE_CLIENT_ID = '1069287367344-ouun63ktecsnq7sinenf7mg36cmadsmv.apps.googleusercontent.com';
 
   if (GOOGLE_CLIENT_ID === 'REPLACE_WITH_YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com') {
-    alert("Mawa! Nijamga Google tho verify ayyi login avvalante, nuvvu 'Google Cloud Console' lo project create chesi 'Client ID' thechukovali.\n\nAa ID ni auth.js lo pettali. Ippatiki dummy login tho continue avuthundhi.");
+    alert("To verify and login with a real Google account, you need to create a project in 'Google Cloud Console' and get a 'Client ID'.\n\nPlace that ID in auth.js. For now, continuing with a mock login.");
     // Fallback to Mock Login if Client ID is not provided
     _mockGoogleLogin();
     return;
@@ -192,14 +192,36 @@ function renderCustomerDashboard() {
     return;
   }
   list.innerHTML = orders.map(o => `
-    <div class="order-row">
-      <div>
-        <div class="oid">#${o.id}</div>
-        <div class="odate">${o.date} · ${o.items}</div>
-        ${o.status === 'delivered' ? `<button class="return-btn" onclick="requestReturn('${o.id}')"><i class="fa-solid fa-rotate-left"></i> Return Order</button>` : ''}
+    <div style="border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; overflow: hidden; background: var(--white); box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 10px rgba(0,0,0,0.03)'">
+      <div style="background: #f8fafc; padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+          <div>
+            <div style="font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Order Placed</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--dark);">${o.date}</div>
+          </div>
+          <div>
+            <div style="font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Total</div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--dark);">₹${o.total.toLocaleString('en-IN')}</div>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Order ID</div>
+          <div style="font-size: 15px; font-weight: 700; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; color: var(--blue);">#${o.id}</div>
+        </div>
       </div>
-      <div><span class="status-badge ${o.status}">${o.status.replace('_', ' ')}</span></div>
-      <div class="oprice">₹${o.total.toLocaleString('en-IN')}</div>
+      
+      <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div style="flex: 1; min-width: 250px;">
+          <div style="margin-bottom: 12px;"><span class="status-badge ${o.status}" style="font-size: 12px; padding: 6px 12px; border-radius: 50px;">${o.status.replace('_', ' ').toUpperCase()}</span></div>
+          <div style="font-size: 14px; color: var(--dark); line-height: 1.6; margin-bottom: 6px;"><strong>Items:</strong> <span style="color: var(--gray);">${o.items}</span></div>
+          <div style="font-size: 12px; color: var(--gray);"><i class="fa-regular fa-credit-card"></i> Payment: <strong>${o.pay}</strong></div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px; min-width: 160px;">
+          <button onclick="goTo('tracking')" style="background: var(--dark); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--red)'" onmouseout="this.style.background='var(--dark)'"><i class="fa-solid fa-location-crosshairs"></i> Track Package</button>
+          ${o.status === 'delivered' ? `<button onclick="requestReturn('${o.id}')" style="background: #fff; color: var(--red); border: 1px solid var(--red); padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--red)';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='var(--red)'"><i class="fa-solid fa-rotate-left"></i> Return Item</button>` : ''}
+        </div>
+      </div>
     </div>
   `).join('');
   
@@ -300,6 +322,7 @@ function showForgotModal(mode) {
   fpMode = mode;
   fpUser = null;
   document.getElementById('forgot-modal').style.display = 'block';
+  document.getElementById('forgot-modal').classList.remove('hidden');
   ['fp-step1', 'fp-step2', 'fp-step3', 'fp-step4'].forEach((id, i) =>
     document.getElementById(id).style.display = i === 0 ? 'block' : 'none'
   );
@@ -326,7 +349,11 @@ function showForgotModal(mode) {
 
 function closeForgotModal(e) {
   if (e && e.target !== document.querySelector('.modal-overlay')) return;
-  document.getElementById('forgot-modal').style.display = 'none';
+  const modal = document.getElementById('forgot-modal');
+  if (modal) {
+    modal.style.display = 'none';
+    modal.classList.add('hidden');
+  }
 }
 
 // Security question
