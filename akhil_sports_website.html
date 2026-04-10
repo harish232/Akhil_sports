@@ -91,6 +91,7 @@ div[id^="sub-"]:not(.hidden), div[id^="cust-"]:not(.hidden), div[id^="fp-step"]:
 .metric-value{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--yellow)}
 .metric-label{font-size:12px;color:#777;letter-spacing:1px;text-transform:uppercase}
 .info-cards{display:flex;flex-direction:column;gap:14px}
+.info-card-link{text-decoration:none;color:inherit}
 .info-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:18px 20px;display:flex;align-items:center;gap:16px}
 .info-card .info-icon{font-size:24px}
 .info-card .info-text{display:flex;flex-direction:column;gap:4px}
@@ -744,8 +745,20 @@ footer{background:var(--dark);padding:48px 32px 24px}
           </div>
         </div>
         <div class="info-cards">
-          <div class="info-card"><div class="info-icon"><i class="fa-solid fa-location-dot"></i></div><div class="info-text"><div class="info-label">Address</div><div class="info-value">Akhil Sports, Main Road, Bapatla, AP</div></div></div>
-          <div class="info-card"><div class="info-icon"><i class="fa-solid fa-phone"></i></div><div class="info-text"><div class="info-label">Phone</div><div class="info-value">+91 98765 43210</div></div></div>
+          <a class="info-card-link" href="https://www.google.com/maps/search/?api=1&query=Akhil+Sports,+Main+Road,+Bapatla,+AP" target="_blank" rel="noopener noreferrer">
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="info-text">
+                <div class="info-label">Address</div><div class="info-value">Akhil Sports, Main Road, Bapatla, AP</div>
+              </div>
+            </div>
+          </a>
+          <a class="info-card-link" href="tel:+919876543210">
+            <div class="info-card">
+              <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="info-text"><div class="info-label">Phone</div><div class="info-value">+91 98765 43210</div></div>
+            </div>
+          </a>
           <div class="info-card"><div class="info-icon"><i class="fa-regular fa-clock"></i></div><div class="info-text"><div class="info-label">Hours</div><div class="info-value">Mon–Sat 9am–8pm · Sun 10am–6pm</div></div></div>
         </div>
       </div>
