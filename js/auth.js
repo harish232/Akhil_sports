@@ -211,15 +211,15 @@ function renderCustomerDashboard() {
       </div>
       
       <div style="padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-        <div style="flex: 1; min-width: 250px;">
+        <div style="flex: 1; min-width: 100%;">
           <div style="margin-bottom: 12px;"><span class="status-badge ${o.status}" style="font-size: 12px; padding: 6px 12px; border-radius: 50px;">${o.status.replace('_', ' ').toUpperCase()}</span></div>
           <div style="font-size: 14px; color: var(--dark); line-height: 1.6; margin-bottom: 6px;"><strong>Items:</strong> <span style="color: var(--gray);">${o.items}</span></div>
           <div style="font-size: 12px; color: var(--gray);"><i class="fa-regular fa-credit-card"></i> Payment: <strong>${o.pay}</strong></div>
         </div>
         
-        <div style="display: flex; flex-direction: column; gap: 10px; min-width: 160px;">
-          <button onclick="goTo('tracking')" style="background: var(--dark); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--red)'" onmouseout="this.style.background='var(--dark)'"><i class="fa-solid fa-location-crosshairs"></i> Track Package</button>
-          ${o.status === 'delivered' ? `<button onclick="requestReturn('${o.id}')" style="background: #fff; color: var(--red); border: 1px solid var(--red); padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--red)';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='var(--red)'"><i class="fa-solid fa-rotate-left"></i> Return Item</button>` : ''}
+        <div style="display: flex; flex-direction: column; gap: 10px; width: 100%;">
+          <button onclick="goTo('tracking')" style="width: 100%; background: var(--dark); color: #fff; border: none; padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--red)'" onmouseout="this.style.background='var(--dark)'"><i class="fa-solid fa-location-crosshairs"></i> Track Package</button>
+          ${o.status === 'delivered' ? `<button onclick="requestReturn('${o.id}')" style="width: 100%; background: #fff; color: var(--red); border: 1px solid var(--red); padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='var(--red)';this.style.color='#fff'" onmouseout="this.style.background='#fff';this.style.color='var(--red)'"><i class="fa-solid fa-rotate-left"></i> Return Item</button>` : ''}
         </div>
       </div>
     </div>
